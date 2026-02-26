@@ -1,0 +1,9 @@
+# ===== Python =====
+
+
+venv/
+__pycache__/
+*.pyo
+*.pyc
+data/
+.streamlit/

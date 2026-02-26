@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<h2>Control de Outliers</h2>
+
+Lower %: <input id="low" value="0.01"><br>
+Upper %: <input id="high" value="0.99"><br>
+
+<button onclick="loadCharts()">Generar</button>
+
+<div id="charts"></div>
+
+<script>
+async function loadCharts(){
+
+    const response = await fetch("http://127.0.0.1:8000/generate", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({
+            csv_path: "data/lv.csv",
+            column: "value",
+            lower_pct: parseFloat(document.getElementById("low").value),
+            upper_pct: parseFloat(document.getElementById("high").value)
+        })
+    });
+
+    const data = await response.json();
+
+    document.getElementById("charts").innerHTML =
+        `<img src="data:image/png;base64,${data.histogram}"/>
+         <img src="data:image/png;base64,${data.boxplot}"/>
+         <img src="data:image/png;base64,${data.violin}"/>
+         <img src="data:image/png;base64,${data.density}"/>`;
+}
+</script>
+
+</body>
+</html>

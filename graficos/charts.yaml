@@ -1,0 +1,16 @@
+input_csv: 'data/lv.csv'
+
+column: "Distancia"
+
+output_dir: "output"
+
+outlier_filter:
+  enabled: true
+  lower_percentile: 0.01
+  upper_percentile: 0.99
+
+charts:
+  - histogram
+  - boxplot
+  - violin
+  - density
